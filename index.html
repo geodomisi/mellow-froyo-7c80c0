@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amprobe MT-10 — Διαδραστικός Οδηγός Υγρασίας & Εξομοιωτής</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-logo"><i class="fa-solid fa-droplet"></i></span>
+                <div class="brand-text">
+                    <h1>AMPROBE<sup>®</sup> MT-10</h1>
+                    <p>Διαδραστικός Οδηγός & Εξομοιωτής Υγρασίας</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="lang-toggle" class="btn btn-secondary">
+                    <i class="fa-solid fa-globe"></i> <span>EN</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="app-main-grid">
+            
+            <!-- LEFT COLUMN: DEVICE SIMULATOR -->
+            <section class="panel simulator-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-mobile-screen-button"></i> Εξομοιωτής Οργάνου</h2>
+                    <span class="badge status-badge" id="device-power-status">OFF</span>
+                </div>
+                
+                <div class="simulator-wrapper">
+                    <!-- Physical Device Mockup -->
+                    <div class="device-body" id="physical-device">
+                        <!-- Top Pins Cap (Visual toggle) -->
+                        <div class="device-cap" id="device-cap">
+                            <span class="cap-text">AMPROBE</span>
+                        </div>
+                        
+                        <!-- Top Pins -->
+                        <div class="device-pins">
+                            <div class="pin left-pin"><div class="pin-tip"></div></div>
+                            <div class="pin right-pin"><div class="pin-tip"></div></div>
+                        </div>
+                        
+                        <!-- Device Main Shell -->
+                        <div class="device-shell">
+                            <!-- Brand on Device -->
+                            <div class="device-brand">AMPROBE<sup>®</sup></div>
+                            <div class="device-model">MT-10</div>
+                            
+                            <!-- LCD Screen -->
+                            <div class="device-screen" id="device-screen">
+                                <div class="screen-glass"></div>
+                                <div class="screen-content">
+                                    <div class="screen-top-row">
+                                        <span class="screen-indicator" id="ind-hold">HOLD</span>
+                                        <span class="screen-indicator" id="ind-lowbat"><i class="fa-solid fa-battery-quarter"></i> LOW</span>
+                                    </div>
+                                    <div class="screen-main-value">
+                                        <span class="value-digits" id="lcd-digits">0.00</span>
+                                        <span class="value-unit">%</span>
+                                    </div>
+                                    <div class="screen-bottom-row">
+                                        <span class="screen-mode active" id="mode-bldg-ind">BLDG</span>
+                                        <span class="screen-temp" id="lcd-temp">24.5°C</span>
+                                        <span class="screen-mode" id="mode-wood-ind">WOOD</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- LED indicators -->
+                            <div class="device-leds">
+                                <div class="led-group">
+                                    <div class="led led-green" id="led-green"></div>
+                                    <span class="led-label">DRY</span>
+                                </div>
+                                <div class="led-group">
+                                    <div class="led led-yellow" id="led-yellow"></div>
+                                    <span class="led-label">MID</span>
+                                </div>
+                                <div class="led-group">
+                                    <div class="led led-red" id="led-red"></div>
+                                    <span class="led-label">WET</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Physical Buttons -->
+                            <div class="device-buttons">
+                                <button class="device-btn btn-power" id="btn-power" title="Power / Backlight">
+                                    <i class="fa-solid fa-power-off"></i>
+                                </button>
+                                <button class="device-btn btn-mode" id="btn-mode" title="Change Mode (Wood / Building Materials)">
+                                    <span>MODE</span>
+                                </button>
+                                <button class="device-btn btn-hold" id="btn-hold" title="Hold Value">
+                                    <span>HOLD</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="simulator-controls">
+                    <button id="btn-toggle-cap" class="btn btn-primary btn-block">
+                        <i class="fa-solid fa-shield-halved"></i> <span id="cap-btn-text">Αφαίρεση Προστατευτικού Καπακιού</span>
+                    </button>
+                </div>
+            </section>
+            
+            <!-- RIGHT COLUMN: INTERACTIVE CONTROLS & SCALE -->
+            <div class="main-controls-wrapper">
+                
+                <!-- MOISTURE CONTROL CARD -->
+                <section class="panel control-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-sliders"></i> Ρύθμιση Επιπέδου Υγρασίας</h2>
+                    </div>
+                    
+                    <!-- Mode Selector Tabs -->
+                    <div class="mode-tabs">
+                        <button class="tab-btn active" id="tab-bldg" data-mode="bldg">
+                            <i class="fa-solid fa-trowel-bricks"></i> Δομικά Υλικά (0.3% - 2.0%)
+                        </button>
+                        <button class="tab-btn" id="tab-wood" data-mode="wood">
+                            <i class="fa-solid fa-tree"></i> Ξύλο / Χαρτί (8.0% - 60.0%)
+                        </button>
+                    </div>
+                    
+                    <!-- Value Input Row -->
+                    <div class="value-input-row">
+                        <div class="slider-container">
+                            <input type="range" id="moisture-slider" min="0.00" max="2.50" step="0.01" value="1.00">
+                        </div>
+                        <div class="numeric-input-container">
+                            <input type="number" id="moisture-number" min="0.00" max="2.50" step="0.01" value="1.00">
+                            <span class="input-unit">%</span>
+                        </div>
+                    </div>
+
+                    <!-- CUSTOM GRADIENT COLOR SCALE (MATPLOTLIB RECREATION) -->
+                    <div class="scale-section">
+                        <h3 class="section-title">Κλίμακα Amprobe MT-10 (Δομικά Υλικά)</h3>
+                        
+                        <div class="scale-visual-container">
+                            <!-- Gradient Bar -->
+                            <div class="gradient-bar-wrapper">
+                                <div class="gradient-bar" id="gradient-bar"></div>
+                                
+                                <!-- Pointer/Indicator -->
+                                <div class="scale-pointer" id="scale-pointer">
+                                    <div class="pointer-arrow"></div>
+                                    <div class="pointer-value" id="pointer-val">1.00%</div>
+                                </div>
+                                
+                                <!-- Ticks & Labels -->
+                                <div class="scale-ticks-container" id="scale-ticks">
+                                    <!-- Building material ticks (Dynamic or fixed) -->
+                                    <div class="scale-tick" style="left: 5%;">
+                                        <div class="tick-line"></div>
+                                        <div class="tick-label">0.30%</div>
+                                    </div>
+                                    <div class="scale-tick" style="left: 50%;">
+                                        <div class="tick-line"></div>
+                                        <div class="tick-label">1.00%</div>
+                                    </div>
+                                    <div class="scale-tick" style="left: 80%;">
+                                        <div class="tick-line"></div>
+                                        <div class="tick-label">1.80%</div>
+                                    </div>
+                                    <div class="scale-tick" style="left: 100%;">
+                                        <div class="tick-line"></div>
+                                        <div class="tick-label">2.00%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Legend Items (Interactive zones) -->
+                        <div class="scale-legend" id="scale-legend">
+                            <div class="legend-card" id="legend-zone-1" data-value="0.65">
+                                <span class="legend-color-box" style="background-color: #00A651;"></span>
+                                <div class="legend-info">
+                                    <span class="legend-title">Κατώτατο όριο</span>
+                                    <span class="legend-range">0.30% - 1.00%</span>
+                                </div>
+                            </div>
+                            <div class="legend-card active" id="legend-zone-2" data-value="1.40">
+                                <span class="legend-color-box" style="background-color: #00BFFF;"></span>
+                                <div class="legend-info">
+                                    <span class="legend-title">Μέση περιοχή</span>
+                                    <span class="legend-range">1.00% - 1.80%</span>
+                                </div>
+                            </div>
+                            <div class="legend-card" id="legend-zone-3" data-value="1.90">
+                                <span class="legend-color-box" style="background-color: #0047AB;"></span>
+                                <div class="legend-info">
+                                    <span class="legend-title">Πολύ υψηλή τιμή</span>
+                                    <span class="legend-range">1.80% - 2.00%</span>
+                                </div>
+                            </div>
+                            <div class="legend-card" id="legend-zone-4" data-value="2.20">
+                                <span class="legend-color-box" style="background-color: #002B5C;"></span>
+                                <div class="legend-info">
+                                    <span class="legend-title">Κορεσμός</span>
+                                    <span class="legend-range">&gt; 2.00%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DYNAMIC RESULTS & COLOR ANALYSIS -->
+                <section class="panel results-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-magnifying-glass-chart"></i> Ανάλυση & Επεξήγηση Μέτρησης</h2>
+                    </div>
+                    
+                    <div class="results-grid">
+                        <!-- Status and interpretation -->
+                        <div class="status-card" id="status-card">
+                            <h3 id="result-status-title">Μέση Υγρασία</h3>
+                            <div class="status-indicator-pill" id="status-pill">
+                                <i class="fa-solid fa-triangle-exclamation"></i> <span id="status-pill-text">Warning</span>
+                            </div>
+                            <p class="status-desc" id="status-desc-text">
+                                Η μέτρηση βρίσκεται στη μέση περιοχή της κλίμακας. Υπάρχει αυξημένη υγρασία. Συνιστάται παρακολούθηση και στέγνωμα πριν την εφαρμογή ευαίσθητων υλικών.
+                            </p>
+                        </div>
+                        
+                        <!-- Color Inspector -->
+                        <div class="color-inspector-card">
+                            <h3>Χρωματική Παλέτα</h3>
+                            <div class="color-preview-box" id="color-preview">
+                                <span class="color-hex-text" id="color-hex">#00BFFF</span>
+                            </div>
+                            <div class="color-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">HEX:</span>
+                                    <span class="meta-value" id="val-hex">#00BFFF</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">RGB:</span>
+                                    <span class="meta-value" id="val-rgb">rgb(0, 191, 255)</span>
+                                </div>
+                                <button class="btn btn-secondary btn-sm btn-copy" id="btn-copy-color">
+                                    <i class="fa-solid fa-copy"></i> Αντιγραφή Hex
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- SECONDARY DETAILS & EDUCATIONAL SECTION -->
+        <section class="panel info-tabs-panel">
+            <div class="tabs-header">
+                <button class="info-tab active" data-target="guide-content">
+                    <i class="fa-solid fa-circle-info"></i> Οδηγίες Χρήσης MT-10
+                </button>
+                <button class="info-tab" data-target="materials-content">
+                    <i class="fa-solid fa-building"></i> Υγρασία Δομικών Υλικών
+                </button>
+                <button class="info-tab" data-target="python-content">
+                    <i class="fa-brands fa-python"></i> Κώδικας Python (Matplotlib)
+                </button>
+            </div>
+            
+            <div class="tab-contents">
+                <!-- Guide Content -->
+                <div class="tab-pane active" id="guide-content">
+                    <div class="guide-grid">
+                        <div class="guide-step">
+                            <span class="step-num">1</span>
+                            <h4>Προετοιμασία</h4>
+                            <p>Αφαιρέστε το προστατευτικό καπάκι από το πάνω μέρος. Ενεργοποιήστε τη συσκευή πατώντας το κουμπί <i class="fa-solid fa-power-off"></i>.</p>
+                        </div>
+                        <div class="guide-step">
+                            <span class="step-num">2</span>
+                            <h4>Επιλογή Λειτουργίας</h4>
+                            <p>Πατήστε το κουμπί <strong>MODE</strong> για να επιλέξετε <strong>BLDG</strong> (Δομικά Υλικά) ή <strong>WOOD</strong> (Ξύλο/Χαρτί).</p>
+                        </div>
+                        <div class="guide-step">
+                            <span class="step-num">3</span>
+                            <h4>Μέτρηση</h4>
+                            <p>Πιέστε τις ακίδες μέτρησης σταθερά μέσα στο υλικό. Η τιμή θα εμφανιστεί στην οθόνη LCD και η αντίστοιχη λυχνία LED θα ανάψει.</p>
+                        </div>
+                        <div class="guide-step">
+                            <span class="step-num">4</span>
+                            <h4>Συγκράτηση Τιμής</h4>
+                            <p>Πατήστε το κουμπί <strong>HOLD</strong> για να "παγώσετε" τη μέτρηση στην οθόνη, αν εργάζεστε σε δυσδιάκριτα σημεία.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Materials Content -->
+                <div class="tab-pane" id="materials-content">
+                    <div class="materials-text">
+                        <h3>Ερμηνεία Υγρασίας σε Δομικά Υλικά (Concrete, Plaster, Mortar)</h3>
+                        <p>Η μέτρηση της υγρασίας στα δομικά υλικά είναι κρίσιμη για την αποτροπή δομικών αστοχιών, μούχλας και φθοράς. Η κλίμακα 0.30% έως 2.00% του Amprobe MT-10 αναλύεται ως εξής:</p>
+                        <ul>
+                            <li><strong>0.30% - 1.00% (Αποδεκτή/Στεγνή Ζώνη)</strong>: Το υλικό θεωρείται στεγνό στον αέρα. Είναι ασφαλές για τις περισσότερες εργασίες (βάψιμο, τοποθέτηση πλακιδίων).</li>
+                            <li><strong>1.00% - 1.80% (Αυξημένη Υγρασία)</strong>: Το υλικό έχει απορροφήσει υγρασία. Απαιτείται στέγνωμα και διερεύνηση της πηγής (π.χ. ανερχόμενη υγρασία, κακός αερισμός).</li>
+                            <li><strong>1.80% - 2.00% (Πολύ Υψηλή Υγρασία)</strong>: Κρίσιμο επίπεδο. Υπάρχει άμεσος κίνδυνος ανάπτυξης μυκήτων, καταστροφής χρωμάτων και αποκόλλησης επενδύσεων.</li>
+                            <li><strong>&gt; 2.00% (Κορεσμός)</strong>: Το υλικό είναι κορεσμένο με νερό. Υποδεικνύει διαρροή ή έντονη εισροή υδάτων. Απαιτείται άμεση λήψη μέτρων (αποκατάσταση, χρήση αφυγραντήρων).</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Python Content -->
+                <div class="tab-pane" id="python-content">
+                    <div class="python-code-box">
+                        <div class="code-box-header">
+                            <span>matplotlib_scale.py</span>
+                            <button class="btn btn-secondary btn-sm" id="btn-copy-code">
+                                <i class="fa-solid fa-copy"></i> Αντιγραφή Κώδικα
+                            </button>
+                        </div>
+                        <pre><code id="python-code-text">import matplotlib.pyplot as plt
+import numpy as np
+import matplotlib.patheffects as path_effects
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import Rectangle
+
+# Custom colormap representing moisture zones
+cmap = LinearSegmentedColormap.from_list(
+    "moisture",
+    ["#00A651", "#00BFFF", "#0047AB", "#002B5C"]
+)
+
+gradient = np.linspace(0, 1, 256).reshape(1, -1)
+
+fig, ax = plt.subplots(figsize=(8, 0.8), facecolor='white')
+ax.set_facecolor('none')
+
+ax.imshow(gradient, aspect='auto', cmap=cmap)
+ax.axis('off')
+plt.subplots_adjust(left=0, right=1, top=1, bottom=0)
+
+# Stroke text for high contrast labels
+def label(x, txt):
+    t = ax.text(x, 0.5, txt,
+                color="white", fontsize=12, fontweight="bold",
+                ha="center", va="center",
+                transform=ax.transAxes)
+    t.set_path_effects([
+        path_effects.Stroke(linewidth=2, foreground='black'),
+        path_effects.Normal()
+    ])
+
+label(0.05, "0.30%")
+label(0.50, "1.00%")
+label(0.80, "1.80%")
+label(1.00, "2.00%")
+
+marker_positions = [0.05, 0.50, 0.80]
+
+for x in marker_positions:
+    ax.plot([x, x], [0.0, 1.0], color="white", linewidth=1.0, transform=ax.transAxes)
+    ax.plot([x, x], [-0.12, -0.28], color="white", linewidth=1.0, transform=ax.transAxes)
+
+# Add legends for each moisture classification zone
+legend1 = ax.legend(
+    handles=[Rectangle((0, 0), 1, 1, facecolor="#00A651", edgecolor="black", label="Κατώτατο όριο μέτρησης")],
+    loc='lower left', bbox_to_anchor=(0.03, -0.65), frameon=False, fontsize=10, handlelength=0.8, handleheight=0.8
+)
+ax.add_artist(legend1)
+
+legend2 = ax.legend(
+    handles=[Rectangle((0, 0), 1, 1, facecolor="#00BFFF", edgecolor="black", label="Μέση περιοχή κλίμακας")],
+    loc='lower center', bbox_to_anchor=(0.48, -0.65), frameon=False, fontsize=10, handlelength=0.8, handleheight=0.8
+)
+ax.add_artist(legend2)
+
+legend3 = ax.legend(
+    handles=[Rectangle((0, 0), 1, 1, facecolor="#0047AB", edgecolor="black", label="Πολύ υψηλή τιμή")],
+    loc='lower center', bbox_to_anchor=(0.79, -0.65), frameon=False, fontsize=10, handlelength=0.8, handleheight=0.8
+)
+ax.add_artist(legend3)
+
+legend4 = ax.legend(
+    handles=[Rectangle((0, 0), 1, 1, facecolor="#002B5C", edgecolor="black", label="Κορεσμός")],
+    loc='lower right', bbox_to_anchor=(1.07, -0.65), frameon=False, fontsize=10, handlelength=0.8, handleheight=0.8
+)
+
+plt.title("Amprobe MT-10 — Κλίμακα για Δομικά Υλικά", fontsize=16, fontweight='bold', pad=20)
+plt.show()</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>Σχεδιασμένο για χρήση ως επεξηγηματικός οδηγός του Amprobe MT-10. &copy; 2026. Όλα τα λογότυπα και εμπορικά σήματα ανήκουν στους αντίστοιχους κατόχους τους.</p>
+        </footer>
+    </div>
+
+    <!-- Alert toast for copies -->
+    <div id="toast" class="toast">Αντιγράφηκε με επιτυχία!</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
